@@ -15,7 +15,7 @@ export const resources = [
     "type": "book",
     "title": "Outlive",
     "creator": "Peter Attia",
-    "description": "Peter Attia?s approach to longevity, with discussions of exercise, nutrition, sleep, and prevention.",
+    "description": "Peter Attia’s approach to longevity, with discussions of exercise, nutrition, sleep, and prevention.",
     "image": "https://covers.openlibrary.org/b/isbn/9780593236598-M.jpg?default=false",
     "url": "https://www.amazon.com/s?k=Outlive+Peter+Attia"
   },
@@ -144,7 +144,7 @@ export const resources = [
     "pillar": "emotional",
     "type": "book",
     "title": "Atlas of the Heart",
-    "creator": "Brene Brown",
+    "creator": "Brené Brown",
     "description": "A guide to naming emotions and understanding how they shape human connection.",
     "image": "https://covers.openlibrary.org/b/isbn/9780399592553-M.jpg?default=false",
     "url": "https://www.amazon.com/s?k=Atlas+of+the+Heart+Brene+Brown"
@@ -215,7 +215,7 @@ export const resources = [
     "type": "book",
     "title": "Man's Search for Meaning",
     "creator": "Viktor E. Frankl",
-    "description": "Frankl?s account of surviving concentration camps and his reflections on meaning.",
+    "description": "Frankl’s account of surviving concentration camps and his reflections on meaning.",
     "image": "https://covers.openlibrary.org/b/isbn/9780807014295-M.jpg?default=false",
     "url": "https://www.amazon.com/s?k=Man's+Search+for+Meaning+Viktor+E.+Frankl"
   },
@@ -235,7 +235,7 @@ export const resources = [
     "type": "book",
     "title": "The Universal Christ",
     "creator": "Richard Rohr",
-    "description": "Richard Rohr?s reflections on Christ, creation, and the Christian spiritual life.",
+    "description": "Richard Rohr’s reflections on Christ, creation, and the Christian spiritual life.",
     "image": "https://covers.openlibrary.org/b/isbn/9781524762094-M.jpg?default=false",
     "url": "https://www.amazon.com/s?k=The+Universal+Christ+Richard+Rohr"
   },
@@ -375,7 +375,7 @@ export const resources = [
     "type": "book",
     "title": "Silent Spring",
     "creator": "Rachel Carson",
-    "description": "Rachel Carson?s examination of pesticides and their consequences for ecosystems.",
+    "description": "Rachel Carson’s examination of pesticides and their consequences for ecosystems.",
     "image": "https://covers.openlibrary.org/b/isbn/9780618249060-M.jpg?default=false",
     "url": "https://www.amazon.com/s?k=Silent+Spring+Rachel+Carson"
   },
@@ -385,7 +385,7 @@ export const resources = [
     "type": "book",
     "title": "The Life-Changing Magic of Tidying Up",
     "creator": "Marie Kondo",
-    "description": "Marie Kondo?s method for sorting possessions and organizing your space.",
+    "description": "Marie Kondo’s method for sorting possessions and organizing your space.",
     "image": "https://covers.openlibrary.org/b/isbn/9781607747307-M.jpg?default=false",
     "url": "https://www.amazon.com/s?k=The+Life-Changing+Magic+of+Tidying+Up+Marie+Kondo"
   },
@@ -521,7 +521,7 @@ export const resources = [
     "type": "book",
     "title": "The Simple Path to Wealth",
     "creator": "JL Collins",
-    "description": "JL Collins?s perspective on saving, index investing, and financial independence.",
+    "description": "JL Collins’s perspective on saving, index investing, and financial independence.",
     "image": "https://covers.openlibrary.org/b/isbn/9781533667922-M.jpg?default=false",
     "url": "https://www.amazon.com/s?k=The+Simple+Path+to+Wealth+JL+Collins"
   },

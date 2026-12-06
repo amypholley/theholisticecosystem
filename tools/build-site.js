@@ -17,11 +17,47 @@ const topicUrl = (topic) => sectionUrl("Health") + "/" + slugify(topic);
 const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
 const usedSlugs = new Set(["topics"]);
 
+const utf8 = new TextDecoder("utf-8", { fatal: true });
+// Common artifacts of UTF-8 text decoded as Windows-1252 or Latin-1.
+const corruptedText = /[\u0080-\u009f\ufffd]|[\u00c2\u00c3][\u0080-\u00bf]|\u00e2\u20ac|\u00f0[\u009f\u0178]|\u00ef\u00bb\u00bf/i;
+const utf8Meta = /<meta\s+[^>]*charset\s*=\s*["']?utf-8\b/i;
+
+function checkSiteText(file, text) {
+  const name = path.relative(root, file);
+  const corruption = corruptedText.exec(text);
+  if (corruption) {
+    const line = text.slice(0, corruption.index).split("\n").length;
+    throw new Error(name + ":" + line + ": possible character encoding corruption");
+  }
+  if (/\.html?$/i.test(file) && !utf8Meta.test(Buffer.from(text, "utf8").subarray(0, 1024).toString("utf8"))) {
+    throw new Error(name + ": add a UTF-8 charset declaration in the first 1024 bytes");
+  }
+  if (path.basename(file) === "wellness-resources-data.js") {
+    for (const [, value] of text.matchAll(/^\s*"(?:title|creator|description)":\s*("(?:[^"\\]|\\.)*")/gm)) {
+      if (/\p{L}\?\p{L}/u.test(JSON.parse(value))) {
+        throw new Error(name + ": possible lossy character conversion in " + value);
+      }
+    }
+  }
+}
+
+function readSiteText(file) {
+  const bytes = fs.readFileSync(file);
+  let text;
+  try {
+    text = utf8.decode(bytes);
+  } catch (error) {
+    throw new Error(path.relative(root, file) + ": invalid UTF-8", { cause: error });
+  }
+  checkSiteText(file, text);
+  return text;
+}
+
 const postFiles = fs.readdirSync(path.join(root, "posts")).filter((file) => file.endsWith(".md"));
 const matter = postFiles.length ? require("gray-matter") : null;
 const markdown = postFiles.length ? require("markdown-it")() : null;
 const posts = postFiles.map((file) => {
-  const { data, content } = matter(fs.readFileSync(path.join(root, "posts", file), "utf8"));
+  const { data, content } = matter(readSiteText(path.join(root, "posts", file)));
   const { title, description, socialDescription = description, author = "Jamie",
     section, category, tags = [], imageAlt = "" } = data;
   const date = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : data.date;
@@ -82,7 +118,7 @@ function updateHeader(html, activeSection, activeTopic) {
     .replace("</head>", '  <link rel="stylesheet" href="/blog.css">\n  <script src="/blog-ui.js" defer></script>\n</head>');
 }
 
-const template = fs.readFileSync(path.join(root, "public", "blog.html"), "utf8");
+const template = readSiteText(path.join(root, "public", "blog.html"));
 const header = template.match(/<div class="crisis-link">[\s\S]*?<\/header>/)[0]
   .replace(/(href|src)="(?:\.\/)?(assets\/[^"]+|[a-z]+\.html)"/g, '$1="/$2"');
 const footer = template.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)[0];
@@ -123,8 +159,9 @@ ${footer}
 
 function writePage(route, html) {
   const file = path.join(output, route, "index.html");
+  checkSiteText(file, html);
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, html);
+  fs.writeFileSync(file, html, "utf8");
 }
 
 function postDetails(post) {
@@ -177,11 +214,11 @@ function updateSitePages(directory) {
   for (const item of fs.readdirSync(directory, { withFileTypes: true })) {
     const file = path.join(directory, item.name);
     if (item.isDirectory()) updateSitePages(file);
-    if (item.isFile() && item.name.endsWith(".html")) {
-      const html = fs.readFileSync(file, "utf8");
-      const updated = updateHeader(html);
-      if (updated !== html) fs.writeFileSync(file, updated);
-    }
+    if (!item.isFile() || !/\.(?:html?|[cm]?js|json|css|md|txt|svg)$/i.test(item.name)) continue;
+    const text = readSiteText(file);
+    if (!/\.html?$/i.test(item.name)) continue;
+    const updated = updateHeader(text);
+    if (updated !== text) fs.writeFileSync(file, updated, "utf8");
   }
 }
 
@@ -214,5 +251,5 @@ for (const post of posts) {
 const searchData = path.join(output, "search-data.js");
 const searchPosts = posts.map(({ title, description, section, category, tags, url }) =>
   ({ title, description, keywords: [section, category, ...tags].join(" "), url }));
-fs.appendFileSync(searchData, "\nwindow.SEARCH_INDEX.push(..." + JSON.stringify(searchPosts) + ");\n");
+fs.appendFileSync(searchData, "\nwindow.SEARCH_INDEX.push(..." + JSON.stringify(searchPosts) + ");\n", "utf8");
 console.log(`Built 11 blog listings and ${posts.length} posts.`);

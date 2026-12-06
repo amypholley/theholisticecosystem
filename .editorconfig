@@ -1,0 +1,2 @@
+[*.{htm,html,js,cjs,mjs,json,css,md,txt,svg}]
+charset = utf-8
