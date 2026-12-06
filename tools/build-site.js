@@ -188,6 +188,9 @@ function updateSitePages(directory) {
 fs.rmSync(output, { force: true, recursive: true });
 fs.cpSync(path.join(root, "public"), output, { recursive: true });
 updateSitePages(output);
+for (const alias of ["wellnessapp.html", "wellnessapp/index.html"]) {
+  fs.copyFileSync(path.join(output, "index.html"), path.join(output, alias));
+}
 listing("Blog", "/blog", posts);
 for (const section of sections) {
   listing(section, sectionUrl(section), posts.filter((post) => post.section === section), section);
