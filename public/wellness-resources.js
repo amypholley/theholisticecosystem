@@ -1,4 +1,4 @@
-import { resources } from "./wellness-resources-data.js";
+import { freeResources, resources } from "./wellness-resources-data.js";
 
 const pillars = [
   ["physical", "Physical", "Physical Wellness", "Build healthier habits through movement, nutrition, sleep, and everyday self-care.", "M2 12h5l3-7 4 14 3-7h5"],
@@ -16,11 +16,12 @@ const pillars = [
 }));
 
 const types = [
+  { id: "download", label: "Free Downloads" },
   { id: "book", label: "Books", action: "Explore Book", path: pillars[4].path },
   { id: "website", label: "Websites & Articles", action: "Visit Website", path: "M3 5h18v14H3zM3 9h18m-14 4h5m-5 3h9" },
   { id: "channel", label: "YouTube Channels", action: "Visit Channel", path: "M3 5h18v14H3zM10 9l6 3-6 3z" },
   { id: "podcast", label: "Podcasts", action: "Listen", path: "M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6" },
-].filter(type => resources.some(resource => resource.type === type.id));
+].filter(type => type.id === "download" ? freeResources.length : resources.some(resource => resource.type === type.id));
 
 const results = document.querySelector(".library-results");
 const status = document.querySelector(".library-status");
@@ -28,6 +29,8 @@ const controls = document.querySelector(".library-controls");
 const buttons = document.querySelector(".library-pillar-buttons");
 const query = document.querySelector("#library-query");
 const typeFilter = document.querySelector("#library-type");
+const freeSection = document.querySelector(".free-resources");
+const freeList = document.querySelector(".free-resource-list");
 
 function element(tag, className, value) {
   const node = document.createElement(tag);
@@ -91,6 +94,45 @@ function normalize(text) {
   return text.normalize("NFD").replace(/\p{Mark}/gu, "").toLowerCase();
 }
 
+function downloadCard(resource) {
+  const article = element("article", "free-resource-card" + (resource.featured ? " free-resource-featured" : ""));
+  article.id = "resource-" + resource.id;
+  const cover = new Image();
+  cover.src = resource.coverImage;
+  cover.alt = resource.title + " cover";
+  cover.decoding = "async";
+  const media = element("div", "free-resource-cover");
+  media.append(cover);
+
+  const body = element("div", "free-resource-copy");
+  body.append(
+    element("span", "free-resource-label", "Free Download"),
+    element("h3", "", resource.title),
+    element("p", "free-resource-meta", resource.category + " · " + resource.resourceType),
+    element("p", "", resource.description),
+  );
+  const details = element("ul", "free-resource-details");
+  for (const feature of [resource.pageCount + "-page " + resource.format, ...resource.features]) {
+    details.append(element("li", "", feature));
+  }
+  const actions = element("div", "free-resource-actions");
+  const download = element("a", "library-link", "Download Free Guide");
+  download.href = resource.pdfPath;
+  download.download = "";
+  const preview = resourceLink(resource.pdfPath, "Preview Guide", resource.title);
+  preview.className = "free-resource-preview";
+  actions.append(download, preview);
+  body.append(details, actions);
+  article.append(media, body);
+  return article;
+}
+
+const downloadSearch = new Map(freeResources.map(resource => [resource.id, normalize([
+  resource.title, resource.description, resource.category, resource.resourceType, resource.format,
+  "Free Downloads", ...pillars.filter(pillar => resource.pillars.includes(pillar.id)).map(pillar => pillar.title),
+  ...resource.features, ...resource.tags,
+].join(" "))]));
+
 const searchable = new Map(resources.map(resource => {
   const pillar = pillars.find(item => item.id === resource.pillar);
   const type = types.find(item => item.id === resource.type);
@@ -113,14 +155,24 @@ function render() {
     (selected === "all" || resource.pillar === selected) &&
     (typeFilter.value === "all" || resource.type === typeFilter.value) &&
     terms.every(term => searchable.get(resource.id).includes(term)));
+  const downloads = (typeFilter.value === "all" || typeFilter.value === "download")
+    ? freeResources.filter(resource =>
+      (selected === "all" || resource.pillars.includes(selected)) &&
+      terms.every(term => downloadSearch.get(resource.id).includes(term)))
+    : [];
+  downloads.sort((a, b) => Number(b.featured) - Number(a.featured) ||
+    (b.publicationDate || "").localeCompare(a.publicationDate || ""));
+  freeSection.hidden = !downloads.length;
+  freeList.replaceChildren(...downloads.map(downloadCard));
   for (const button of buttons.children) {
     button.setAttribute("aria-pressed", String(button.value === selected));
   }
-  status.textContent = matches.length === 1 ? "1 resource" : matches.length + " resources";
+  const count = matches.length + downloads.length;
+  status.textContent = count === 1 ? "1 resource" : count + " resources";
   const sections = document.createDocumentFragment();
   for (const pillar of pillars.filter(item => selected === "all" || item.id === selected)) {
     const entries = matches.filter(resource => resource.pillar === pillar.id);
-    if (!entries.length && selected === "all") continue;
+    if (!entries.length && (selected === "all" || downloads.length)) continue;
     const section = element("section", "library-pillar");
     section.id = pillar.fragment;
     section.setAttribute("aria-labelledby", pillar.id + "-heading");
@@ -144,7 +196,7 @@ function render() {
     }
     sections.append(section);
   }
-  if (!matches.length) {
+  if (!count) {
     const empty = element("div", "library-empty");
     empty.append(
       element("h3", "", "No matching resources"),
