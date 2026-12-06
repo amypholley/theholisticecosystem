@@ -1,3 +1,28 @@
+export const freeResources = [
+  {
+    id: "holistic-wellness-starter-guide",
+    title: "The Holistic Wellness Starter Guide",
+    description: "Discover how the nine pillars of wellness connect, identify your personal wellness priorities, and take your first manageable step toward lasting change.",
+    coverImage: "/assets/images/resources/holistic-wellness-starter-guide.webp",
+    pdfPath: "/downloads/holistic-wellness-starter-guide-the-holistic-ecosystem.pdf",
+    pageCount: 16,
+    format: "interactive PDF",
+    resourceType: "Educational Guide & Workbook",
+    category: "Holistic Wellness — All Nine Pillars",
+    pillars: ["physical", "mental", "emotional", "spiritual", "intellectual", "environmental", "financial", "relationships", "purpose"],
+    features: [
+      "Three fillable worksheets",
+      "Personal wellness snapshot",
+      "Printable cut-out habit card",
+      "Two-week reflection exercise",
+      "Suitable for digital use and home printing",
+    ],
+    tags: ["holistic wellness", "starter guide", "workbook", "worksheets", "habit building", "wellness priorities", "printable"],
+    publicationDate: "2026-12-06",
+    featured: true,
+  },
+];
+
 export const resources = [
   {
     "id": "atomic-habits",
