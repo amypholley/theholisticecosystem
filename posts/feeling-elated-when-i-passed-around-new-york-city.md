@@ -6,6 +6,8 @@ author: "Jamie"
 section: "Travel"
 category: "Solo Travel"
 tags: ["New York City", "Solo Travel", "Burnout Prevention"]
+image: "https://substack-post-media.s3.amazonaws.com/public/images/dd954ffa-842b-451d-90ed-9d5e4172d1d4_2016x1512.jpeg"
+imageAlt: "Lower Manhattan skyline at night viewed across the water"
 ---
 
 Today I drove around New York City and got to see it from a distance, which reminded me of the time I went for vacation a few years ago, and again earlier this year. As I drove around and saw the beautiful city, I felt extremely elated because I love it and miss it so much.
