@@ -144,6 +144,16 @@
 .post-breadcrumb { margin-bottom: 1rem; }
 .post-deck { font-size: 1.18rem; }
 .post-cover, .post-body img { max-width: 100%; height: auto; border-radius: 12px; }
+.post-body p:has(> img:first-child + img + img:last-child) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.post-body p:has(> img:first-child + img + img:last-child) > img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
 .post-body pre, .post-body table { display: block; max-width: 100%; overflow-x: auto; }
 .post-share { border-top: 1px solid #c5e1d4; margin-top: 2rem; padding-top: 1rem; }
 .post-share input { width: min(100%, 28rem); }
