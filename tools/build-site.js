@@ -1,5 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const { withSharedLayout } = require("./shared-layout");
 
 const root = path.resolve(__dirname, "..");
 const output = path.join(root, "dist");
@@ -118,7 +119,7 @@ function updateHeader(html, activeSection, activeTopic) {
     .replace("</head>", '  <link rel="stylesheet" href="/blog.css">\n  <script src="/blog-ui.js" defer></script>\n</head>');
 }
 
-const template = readSiteText(path.join(root, "public", "blog.html"));
+const template = withSharedLayout(readSiteText(path.join(root, "public", "blog.html")));
 const header = template.match(/<div class="crisis-link">[\s\S]*?<\/header>/)[0]
   .replace(/(href|src)="(?:\.\/)?(assets\/[^"]+|[a-z]+\.html)"/g, '$1="/$2"');
 const footer = template.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)[0];
@@ -136,7 +137,7 @@ function page({ title, description, socialDescription = description, url, image 
     ...(date ? [["article:published_time", date + "T00:00:00Z"], ["article:section", section],
       ["author", author], ...tags.map((tag) => ["article:tag", tag])] : []),
   ].map(([key, value]) => `<meta ${key.startsWith("og:") || key.startsWith("article:") ? "property" : "name"}="${key}" content="${escape(value)}">`).join("\n");
-  return updateHeader(`<!doctype html>
+  return withSharedLayout(updateHeader(`<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -154,7 +155,7 @@ ${header}
 ${footer}
 </body>
 </html>
-`, section, topic);
+`, section, topic));
 }
 
 function writePage(route, html) {
@@ -217,7 +218,7 @@ function updateSitePages(directory) {
     if (!item.isFile() || !/\.(?:html?|[cm]?js|json|css|md|txt|svg)$/i.test(item.name)) continue;
     const text = readSiteText(file);
     if (!/\.html?$/i.test(item.name)) continue;
-    const updated = updateHeader(text);
+    const updated = withSharedLayout(updateHeader(text));
     if (updated !== text) fs.writeFileSync(file, updated, "utf8");
   }
 }

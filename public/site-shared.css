@@ -1,0 +1,62 @@
+/* Shared site navigation and footer. Keep the existing brand palette and typography. */
+.site-podcasts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(10px, 2vw, 22px);
+  width: min(100%, 860px);
+}
+
+.site-podcast {
+  min-width: 0;
+  align-content: start;
+  padding: clamp(10px, 2vw, 24px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.2);
+}
+.site-podcast .podcast-logo,
+.site-podcast .podcast-logo-link {
+  display: block;
+  width: min(100%, 205px);
+  max-width: 100%;
+  margin: 0 auto;
+}
+.site-podcast .podcast-logo-link .podcast-logo { width: 100%; }
+.site-podcast .podcast-logo {
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: none;
+}
+.site-podcast .podcast-title { font-size: clamp(1.15rem, 2.3vw, 1.8rem); }
+.site-podcast p { font-size: clamp(0.85rem, 1.3vw, 1rem); }
+.podcast-links { width: 100%; display: grid; gap: 8px; justify-items: center; }
+.site-podcast .podcast-link { width: min(100%, 270px); padding-inline: 9px; }
+.site-footer .social-links { width: 100%; }
+
+@media (min-width: 901px) {
+  .site-header.blog-enabled-header .nav-links { gap: 1px; }
+  .site-header.blog-enabled-header .nav-links a { padding-inline: 9px; }
+}
+@media (min-width: 901px) and (max-width: 1230px) {
+  .site-header.blog-enabled-header .nav-wrap { flex-wrap: wrap; }
+  .site-header.blog-enabled-header .nav-links { flex-wrap: wrap; justify-content: flex-start; }
+}
+@media (max-width: 700px) {
+  .site-podcasts { gap: 10px; }
+  .site-podcast { padding: 12px 9px; gap: 10px; border-radius: 16px; }
+  .site-podcast .podcast-logo,
+  .site-podcast .podcast-logo-link { width: min(100%, 136px); }
+  .site-podcast .podcast-logo { border-radius: 14px; }
+  .site-podcast .podcast-link { font-size: 0.83rem; min-height: 44px; padding: 7px 4px; }
+  .site-footer .social-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: min(100%, 390px);
+  }
+  .site-footer .social-links a { padding-inline: 8px; }
+}

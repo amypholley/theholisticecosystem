@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { mentalHealthTopics } = require("../mental-health-topics");
+const { digitalProductsUrl, withSharedLayout } = require("./shared-layout");
 
 const roots = [".", "public", "outputs"];
 const alphabetOrder = [
@@ -94,7 +95,7 @@ function topicPage(topic) {
     <header class="site-header">
       <nav class="nav-wrap" aria-label="Main navigation">
         <a class="brand" href="/"><img class="site-logo" src="../assets/the-holistic-ecosystem-logo.png" alt="The Holistic Ecosystem logo" /><span>The Holistic Ecosystem</span></a>
-        <ul class="nav-links"><li><a href="/#home">Home</a></li><li><a href="../theecosystem">The Ecosystem</a></li><li><a href="../contact">Contact</a></li><li><a href="https://theholisticecosystemmerch.com/" target="_blank" rel="noopener noreferrer">Merch</a></li></ul>
+        <ul class="nav-links"><li><a href="/#home">Home</a></li><li><a href="../theecosystem">The Ecosystem</a></li><li><a href="../contact">Contact</a></li><li><a href="${digitalProductsUrl}" target="_blank" rel="noopener noreferrer">Digital Products</a></li></ul>
         <form class="site-search header-search" action="../search" method="get" role="search">
           <label class="sr-only" for="site-search-header">Search the site</label>
           <input id="site-search-header" type="search" name="q" placeholder="Search" />
@@ -176,15 +177,24 @@ ${azListMarkup()}
         </section>`
   );
 
-  fs.writeFileSync(filePath, updated);
+  fs.writeFileSync(filePath, withSharedLayout(updated));
 }
 
 for (const root of roots) {
+  // The legacy root and outputs mirrors also need the shared footer's local assets.
+  if (root !== "public") {
+    const projectPublic = path.resolve(__dirname, "../public");
+    for (const relative of ["site-shared.css", "assets/living-with-illness-footer.webp", "assets/bucks-and-cents-footer.webp"]) {
+      const target = path.join(root, relative);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.copyFileSync(path.join(projectPublic, relative), target);
+    }
+  }
   const outputDir = path.join(root, "mental-health");
   fs.mkdirSync(outputDir, { recursive: true });
 
   for (const topic of mentalHealthTopics) {
-    fs.writeFileSync(path.join(outputDir, `${topic.slug}.html`), topicPage(topic));
+    fs.writeFileSync(path.join(outputDir, `${topic.slug}.html`), withSharedLayout(topicPage(topic)));
   }
 
   const educationPage = path.join(root, "mental-health-education.html");
