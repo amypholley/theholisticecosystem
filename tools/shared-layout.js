@@ -2,7 +2,7 @@
 
 // One site-wide source for Digital Products, podcasts and social links.
 const digitalProductsUrl = "https://payhip.com/TheHolisticEcosystem";
-const bucksAndCentsUrl = "https://jamieth2032.substack.com/p/week-1-of-my-2027-financial-challenge";
+const bucksAndCentsUrl = "https://jamieth2032.substack.com/s/bucks-and-cents-with-jamie";
 
 const podcasts = [
   {
@@ -22,7 +22,7 @@ const podcasts = [
     logo: "/assets/bucks-and-cents-footer.webp",
     alt: "Bucks and Cents with Jamie podcast logo",
     logoHref: bucksAndCentsUrl,
-    links: [["Listen on Substack", bucksAndCentsUrl]]
+    links: [["Listen on Spotify", "https://open.spotify.com/show/0f3tplrO1JEo9JnHLH0HIl"], ["Listen on Substack", bucksAndCentsUrl]]
   }
 ];
 
