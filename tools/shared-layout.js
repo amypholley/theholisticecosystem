@@ -22,7 +22,7 @@ const podcasts = [
     logo: "/assets/bucks-and-cents-footer.webp",
     alt: "Bucks and Cents with Jamie podcast logo",
     logoHref: bucksAndCentsUrl,
-    links: [["Listen on Spotify", "https://open.spotify.com/show/0f3tplrO1JEo9JnHLH0HIl"], ["Listen on Substack", bucksAndCentsUrl]]
+    links: [["Listen on Spotify", "https://open.spotify.com/show/0f3tplrO1JEo9JnHLH0HIl"], ["Listen on Substack", bucksAndCentsUrl], ["Amazon Music", "https://music.amazon.com/podcasts/94c8c44a-2b96-4880-9500-67c246e09095/bucks-and-cents-with-jamie?ref=dm_sh_XLfitwxfaBJngizq2YyF5xGNQ"]]
   }
 ];
 
